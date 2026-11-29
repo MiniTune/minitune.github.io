@@ -1,0 +1,2172 @@
+:root {
+
+    --bg-base: #0b0b0d;
+    --bg-surface: rgba(255,255,255,0.055);
+    --bg-surface-hover: rgba(255,255,255,0.09);
+
+    --border-glass: rgba(255,255,255,0.08);
+
+    --text-main: #f4f4f7;
+    --text-muted: #9b9ba8;
+
+    --accent: #ffffff;
+
+    --radius-lg: 16px;
+    --radius-md: 11px;
+    --radius-sm: 7px;
+
+    --player-width: 360px;
+    --player-height: 520px;
+
+    --transition:
+        all .22s cubic-bezier(.4,0,.2,1);
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+
+body {
+    background: transparent;
+
+    color: var(--text-main);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+button {
+    border: none;
+}
+
+
+.miniplayer-card {
+
+    width: min(
+        var(--player-width),
+        calc(100vw - 16px)
+    );
+
+    height: min(
+        var(--player-height),
+        calc(100dvh - 16px)
+    );
+
+    min-width: 0;
+    min-height: 0;
+
+    background: rgba(18,18,22,.96);
+
+    border:
+        1px solid var(--border-glass);
+
+    border-radius:
+        var(--radius-lg);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.55);
+}
+
+
+/* =========================
+   LOADING
+========================= */
+
+.mp-loader {
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 1000;
+
+    background: #000;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    opacity: 1;
+
+    transition:
+        opacity .7s ease,
+        visibility .7s ease;
+}
+
+
+.mp-loader.fade-out {
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+.mp-loader-logo {
+
+    width: 110px;
+    height: 110px;
+
+    object-fit: contain;
+}
+
+
+.mp-loader-bar {
+
+    width: 130px;
+    height: 3px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border-radius: 4px;
+
+    overflow: hidden;
+}
+
+
+.mp-loader-fill {
+
+    width: 0%;
+    height: 100%;
+
+    background: white;
+
+    transition:
+        width 4.5s linear;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.mp-header {
+
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding:
+        0 14px;
+
+    background:
+        rgba(0,0,0,.22);
+
+    border-bottom:
+        1px solid var(--border-glass);
+
+    z-index: 20;
+}
+
+
+.mp-title {
+
+    font-size: .9rem;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+}
+
+
+.mp-header-actions {
+
+    display: flex;
+    gap: 3px;
+}
+
+
+.mp-icon-button {
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.mp-icon-button:hover {
+
+    color: var(--text-main);
+
+    background:
+        var(--bg-surface-hover);
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.mp-content {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(255,255,255,.15)
+        transparent;
+}
+
+
+.mp-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+
+.mp-content::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(255,255,255,.15);
+
+    border-radius: 10px;
+}
+
+
+.mp-view {
+
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    min-width: 0;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   WELCOME
+========================= */
+
+.mp-welcome h2 {
+
+    font-size: 1.08rem;
+    font-weight: 650;
+}
+
+
+.mp-welcome p {
+
+    margin-top: 3px;
+
+    color: var(--text-muted);
+
+    font-size: .78rem;
+}
+
+
+/* =========================
+   PLAYLIST GRID
+========================= */
+
+.mp-playlist-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+
+.mp-playlist-card {
+
+    min-width: 0;
+
+    padding: 9px;
+
+    background:
+        var(--bg-surface);
+
+    border:
+        1px solid var(--border-glass);
+
+    border-radius:
+        var(--radius-md);
+
+    cursor: pointer;
+
+    transition:
+        var(--transition);
+}
+
+
+.mp-playlist-card:hover {
+
+    background:
+        var(--bg-surface-hover);
+
+    transform: translateY(-1px);
+}
+
+
+.mp-playlist-card img {
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    object-fit: cover;
+
+    border-radius:
+        var(--radius-sm);
+
+    display: block;
+
+    margin-bottom: 8px;
+}
+
+
+.mp-playlist-name {
+
+    font-size: .78rem;
+
+    font-weight: 650;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.mp-playlist-description {
+
+    color: var(--text-muted);
+
+    font-size: .68rem;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    margin-top: 3px;
+}
+
+
+.mp-playlist-count {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: .64rem;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================
+   EMBED FOOTER
+========================= */
+
+.mp-embed-footer {
+
+    margin-top: 3px;
+
+    padding:
+        13px;
+
+    border:
+        1px solid var(--border-glass);
+
+    background:
+        rgba(255,255,255,.025);
+
+    border-radius:
+        var(--radius-md);
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+
+.mp-embed-text {
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.mp-embed-text strong {
+
+    font-size: .73rem;
+}
+
+
+.mp-embed-text span {
+
+    font-size: .65rem;
+
+    line-height: 1.35;
+
+    color: var(--text-muted);
+}
+
+
+.mp-embed-button {
+
+    flex-shrink: 0;
+
+    padding:
+        7px 10px;
+
+    border-radius: 7px;
+
+    background: white;
+
+    color: black;
+
+    text-decoration: none;
+
+    font-size: .65rem;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+
+.mp-embed-button:hover {
+
+    transform: translateY(-1px);
+
+    opacity: .9;
+}
+
+
+/* =========================
+   PLAYLIST VIEW
+========================= */
+
+/* Track information layout */
+.mp-track-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-align: center !important;
+}
+
+/* Song name on the first line */
+.mp-track-title {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center !important;
+    line-height: 1.3;
+}
+
+/* Artist directly underneath */
+.mp-track-artist {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 3px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center !important;
+    font-size: 0.75em;
+    line-height: 1.3;
+}
+
+
+.mp-back-button {
+
+    width: fit-content;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    cursor: pointer;
+
+    font-size: .75rem;
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+
+.mp-back-button:hover {
+    color: white;
+}
+
+
+.mp-playlist-header {
+
+    display: flex;
+
+    gap: 13px;
+
+    align-items: center;
+
+    min-width: 0;
+}
+
+
+.mp-playlist-large-art {
+
+    width: 88px;
+    height: 88px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius:
+        var(--radius-md);
+}
+
+
+.mp-playlist-header-info {
+
+    min-width: 0;
+}
+
+
+.mp-playlist-header-info h2 {
+
+    font-size: 1rem;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.mp-playlist-header-info p {
+
+    margin-top: 4px;
+
+    color: var(--text-muted);
+
+    font-size: .72rem;
+
+    line-height: 1.35;
+}
+
+
+.mp-playlist-header-info span {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--text-muted);
+
+    font-size: .65rem;
+}
+
+
+.mp-playlist-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.mp-main-play-button {
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: black;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.mp-main-play-button:hover {
+
+    transform: scale(1.05);
+}
+
+
+.mp-shuffle-button {
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: var(--bg-surface);
+
+    color: var(--text-main);
+
+    cursor: pointer;
+}
+
+
+.mp-shuffle-button:hover {
+
+    background: var(--bg-surface-hover);
+}
+
+
+.mp-track-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.mp-track {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    min-width: 0;
+}
+
+
+.mp-track:hover,
+.mp-track.active {
+
+    background:
+        var(--bg-surface);
+}
+
+
+.mp-track-number {
+
+    width: 20px;
+
+    color: var(--text-muted);
+
+    font-size: .68rem;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+
+.mp-track-art {
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 5px;
+
+    object-fit: cover;
+
+    flex-shrink: 0;
+}
+
+
+.mp-track-info {
+
+    min-width: 0;
+    flex: 1;
+}
+
+
+.mp-track-title {
+
+    font-size: .73rem;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.mp-track-artist {
+
+    margin-top: 2px;
+
+    font-size: .63rem;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================
+   NOW PLAYING BAR
+========================= */
+
+.mp-now-playing {
+
+    flex-shrink: 0;
+
+    background:
+        rgba(14,14,17,.98);
+
+    border-top:
+        1px solid var(--border-glass);
+
+    z-index: 30;
+}
+
+
+.mp-now-summary {
+
+    height: 60px;
+
+    padding:
+        7px 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    cursor: pointer;
+}
+
+
+.mp-mini-art {
+
+    width: 44px;
+    height: 44px;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+
+    background: #222;
+
+    flex-shrink: 0;
+}
+
+
+.mp-mini-info {
+
+    min-width: 0;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.mp-mini-info strong {
+
+    font-size: .73rem;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.mp-mini-info span {
+
+    font-size: .63rem;
+
+    color: var(--text-muted);
+
+    margin-top: 2px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.mp-mini-play {
+
+    width: 31px;
+    height: 31px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: black;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+
+.mp-expand-icon {
+
+    color: var(--text-muted);
+
+    font-size: .7rem;
+
+    margin-right: 4px;
+
+    transition: transform .2s ease;
+}
+
+
+.mp-now-playing.expanded
+.mp-expand-icon {
+
+    transform: rotate(180deg);
+}
+
+
+.mp-now-expanded {
+
+    display: none;
+
+    padding:
+        10px 12px 12px;
+
+    border-top:
+        1px solid var(--border-glass);
+}
+
+
+.mp-now-playing.expanded
+.mp-now-expanded {
+
+    display: block;
+}
+
+
+.mp-expanded-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.mp-expanded-art {
+
+    width: 48px;
+    height: 48px;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+}
+
+
+.mp-expanded-info strong {
+
+    display: block;
+
+    font-size: .75rem;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.mp-expanded-info span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--text-muted);
+
+    font-size: .64rem;
+}
+
+
+.mp-progress {
+
+    margin-top: 11px;
+}
+
+
+.mp-progress-track {
+
+    width: 100%;
+    height: 3px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+.mp-progress-fill {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: white;
+
+    border-radius: 5px;
+}
+
+
+.mp-times {
+
+    margin-top: 4px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: var(--text-muted);
+
+    font-size: .58rem;
+}
+
+
+.mp-controls {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 27px;
+
+    margin-top: 8px;
+}
+
+
+.mp-controls button {
+
+    width: 32px;
+    height: 32px;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.mp-control-play {
+
+    width: 39px !important;
+    height: 39px !important;
+
+    border-radius: 50% !important;
+
+    background: white !important;
+
+    color: black !important;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.mp-navigation {
+
+    flex-shrink: 0;
+
+    height: 58px;
+
+    border-top:
+        1px solid var(--border-glass);
+
+    background:
+        rgba(9,9,11,.98);
+
+    display: flex;
+
+    align-items: stretch;
+    justify-content: space-around;
+
+    z-index: 40;
+}
+
+
+.mp-nav-item {
+
+    flex: 1;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    font-size: .6rem;
+
+    transition: var(--transition);
+}
+
+
+.mp-nav-item i {
+
+    font-size: .85rem;
+}
+
+
+.mp-nav-item:hover,
+.mp-nav-item.active {
+
+    color: white;
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.mp-page-heading h2 {
+
+    font-size: 1rem;
+}
+
+
+.mp-page-heading p {
+
+    margin-top: 3px;
+
+    color: var(--text-muted);
+
+    font-size: .72rem;
+}
+
+
+.mp-search-row {
+
+    display: flex;
+
+    gap: 8px;
+}
+
+
+#search-input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 38px;
+
+    padding: 0 11px;
+
+    border-radius: 9px;
+
+    border:
+        1px solid var(--border-glass);
+
+    outline: none;
+
+    background:
+        var(--bg-surface);
+
+    color: white;
+
+    font-size: .73rem;
+}
+
+
+#search-input:focus {
+
+    border-color:
+        rgba(255,255,255,.2);
+}
+
+
+.mp-search-button {
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: black;
+
+    cursor: pointer;
+}
+
+
+.mp-filter-button {
+
+    width: fit-content;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+
+    background:
+        var(--bg-surface);
+
+    color: var(--text-main);
+
+    cursor: pointer;
+
+    font-size: .67rem;
+}
+
+
+.mp-filter-button i {
+
+    margin-right: 5px;
+}
+
+
+.mp-search-result {
+
+    padding: 9px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    background:
+        var(--bg-surface);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+
+.mp-search-result:hover {
+
+    background:
+        var(--bg-surface-hover);
+}
+
+
+.mp-empty-search {
+
+    color: var(--text-muted);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 35px 10px;
+
+    font-size: .7rem;
+
+    text-align: center;
+}
+
+
+/* =========================
+   YOU
+========================= */
+
+.mp-user-card {
+
+    padding: 15px;
+
+    background:
+        var(--bg-surface);
+
+    border:
+        1px solid var(--border-glass);
+
+    border-radius:
+        var(--radius-md);
+}
+
+
+.mp-user-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+}
+
+
+.mp-user-pfp {
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.09);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-muted);
+}
+
+
+.mp-user-top h2 {
+
+    font-size: .95rem;
+}
+
+
+.mp-user-top p {
+
+    margin-top: 3px;
+
+    color: var(--text-muted);
+
+    font-size: .68rem;
+}
+
+
+.mp-user-buttons {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+
+.mp-user-button {
+
+    flex: 1;
+
+    padding: 9px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    background:
+        var(--bg-surface-hover);
+
+    color: white;
+
+    font-size: .68rem;
+
+    font-weight: 600;
+}
+
+
+.mp-user-button.primary {
+
+    background: white;
+
+    color: black;
+}
+
+
+.mp-user-info {
+
+    margin-top: 17px;
+
+    padding-top: 14px;
+
+    border-top:
+        1px solid var(--border-glass);
+}
+
+
+.mp-user-info p {
+
+    font-size: .72rem;
+}
+
+
+.mp-user-info span {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--text-muted);
+
+    font-size: .65rem;
+
+    line-height: 1.4;
+}
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+.mp-setting-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.mp-setting-title {
+
+    font-size: .7rem;
+
+    color: var(--text-muted);
+
+    margin-bottom: 3px;
+}
+
+
+.mp-size-option {
+
+    width: 100%;
+
+    padding: 11px;
+
+    background:
+        var(--bg-surface);
+
+    color: white;
+
+    border-radius: 8px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    font-size: .7rem;
+}
+
+
+.mp-size-option:hover {
+
+    background:
+        var(--bg-surface-hover);
+}
+
+
+.mp-size-option .size-check {
+
+    opacity: 0;
+}
+
+
+.mp-size-option.active .size-check {
+
+    opacity: 1;
+}
+
+
+/* =========================
+   SIZES
+========================= */
+
+.miniplayer-card.size-small {
+
+    --player-width: 300px;
+    --player-height: 450px;
+}
+
+
+.miniplayer-card.size-default {
+
+    --player-width: 360px;
+    --player-height: 520px;
+}
+
+
+.miniplayer-card.size-large {
+
+    --player-width: 440px;
+    --player-height: 650px;
+}
+
+
+/* =========================
+   SMALL WIDTH ADJUSTMENT
+========================= */
+
+@media (max-width: 340px) {
+
+    .mp-playlist-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .mp-embed-footer {
+
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mp-embed-button {
+
+        text-align: center;
+    }
+}
+
+/* Keep long playlist and song titles inside their containers */
+.mp-playlist-card,
+.mp-playlist-card * {
+    min-width: 0;
+}
+
+.mp-playlist-card .mp-playlist-title,
+.mp-playlist-card .mp-playlist-description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Song information */
+.mp-song-title,
+.mp-song-artist {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mp-song-title {
+    margin-bottom: 3px;
+}
+
+.mp-song-artist {
+    opacity: 0.65;
+    font-size: 0.85em;
+}
+
+/* ========================================
+   MINITUNE — PLAYLIST TEXT OVERFLOW FIX
+======================================== */
+
+/* Keep each playlist card within its grid cell */
+.mp-playlist-card {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Prevent nested elements from expanding the card */
+.mp-playlist-card,
+.mp-playlist-card * {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Constrain the playlist text container */
+.mp-playlist-card .mp-playlist-info {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Truncate long playlist titles instead of letting them overlap */
+.mp-playlist-card .mp-playlist-name {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Truncate descriptions and counts too */
+.mp-playlist-card .mp-playlist-description,
+.mp-playlist-card .mp-playlist-count {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Keep the playlist grid columns from stretching */
+.mp-playlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Preserve a single column on narrow screens */
+@media (max-width: 320px) {
+    .mp-playlist-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Playlist titles — keep text readable */
+.mp-playlist-name {
+    color: #f4f4f7 !important;
+}
+
+/* Keep playlist descriptions readable too */
+.mp-playlist-description {
+    color: #a1a1aa;
+}
+
+/* Track titles */
+.mp-track-title {
+    color: #f4f4f7 !important;
+}
+
+/* Track artists */
+.mp-track-artist {
+    color: #a1a1aa !important;
+}
+
+/* =========================
+   MINITUNE TEXT OVERFLOW FIXES
+========================= */
+
+/* Playlist cards */
+.mp-playlist-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.mp-playlist-name,
+.mp-playlist-count {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Playlist header */
+.mp-playlist-header-info {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mp-playlist-header-info h2,
+.mp-playlist-header-info p {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Track titles and artists on separate centered lines */
+.mp-track-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.mp-track-title,
+.mp-track-artist {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.mp-track-title {
+    font-size: 0.73rem;
+}
+
+.mp-track-artist {
+    margin-top: 3px;
+    font-size: 0.63rem;
+    color: var(--text-muted);
+}
+
+/* Mini-player and expanded-player information */
+.mp-mini-info,
+.mp-expanded-info {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mp-mini-info strong,
+.mp-mini-info span,
+.mp-expanded-info strong,
+.mp-expanded-info span {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Search results */
+.mp-search-result,
+.mp-search-result .mp-track-info {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Fix playlist titles appearing black */
+.mp-playlist-name {
+    color: #ffffff !important;
+}
+
+/* Keep playlist text inside its card */
+.mp-playlist-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mp-playlist-name,
+.mp-playlist-count {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Song title on the first line, artist on the second */
+.mp-track-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.mp-track-title,
+.mp-track-artist {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.mp-track-title {
+    color: #ffffff;
+}
+
+.mp-track-artist {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 0.8em;
+}
+
+/* Song titles only */
+.mp-track-title {
+    color: #000 !important;
+}
+
+/* ========================================
+   MINITUNE — SONG TITLES
+======================================== */
+
+.mp-track-title {
+    color: #000000 !important;
+}
+
+/* ========================================
+   MINITUNE — LOADING DETAILS
+======================================== */
+
+.mp-loader {
+    padding: 28px 20px 24px;
+}
+
+.mp-loader-status {
+    position: absolute;
+    bottom: 24px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mp-loader-percentage {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.mp-loader-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.mp-loader-fill {
+    width: 0%;
+    height: 100%;
+    background: #ffffff;
+    transition: width 0.2s ease;
+}
+
+.mp-loader-current {
+    color: #a1a1aa;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   MINITUNE — FULLSCREEN PLAYER
+======================================== */
+
+.mp-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding:
+        max(24px, env(safe-area-inset-top))
+        24px
+        max(24px, env(safe-area-inset-bottom));
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(70, 70, 80, 0.24),
+            transparent 55%
+        ),
+        #09090b;
+    color: #f4f4f7;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.985);
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease;
+}
+
+.mp-fullscreen.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.mp-fullscreen-top {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mp-fullscreen-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mp-fullscreen-heading strong {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+.mp-fullscreen-heading span {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+}
+
+.mp-fullscreen-close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.mp-fullscreen-close:hover {
+    background: var(--bg-surface-hover);
+}
+
+.mp-fullscreen-main {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.mp-fullscreen-art {
+    display: block;
+    width: min(100%, 380px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #17171b;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+}
+
+.mp-fullscreen-track-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mp-fullscreen-title {
+    color: #ffffff;
+    font-size: clamp(1.2rem, 4vw, 1.65rem);
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.mp-fullscreen-artist {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.mp-fullscreen-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mp-fullscreen-seek {
+    width: 100%;
+    height: 5px;
+    border-radius: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    accent-color: #ffffff;
+}
+
+.mp-fullscreen-seek::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.mp-fullscreen-seek::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.mp-fullscreen-times {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.mp-fullscreen-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 6vw, 34px);
+}
+
+.mp-fullscreen-control {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.mp-fullscreen-control:hover,
+.mp-fullscreen-control.active {
+    background: var(--bg-surface-hover);
+}
+
+.mp-fullscreen-control.active {
+    color: #ffffff;
+    box-shadow: inset 0 -2px 0 #ffffff;
+}
+
+.mp-fullscreen-play {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #000000;
+    cursor: pointer;
+    font-size: 1.25rem;
+}
+
+.mp-fullscreen-play:hover {
+    transform: scale(1.04);
+}
+
+.mp-fullscreen-queue {
+    width: 100%;
+    max-width: 480px;
+    margin: 30px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-glass);
+}
+
+.mp-fullscreen-queue h3 {
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+}
+
+.mp-fullscreen-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mp-fullscreen-queue-item {
+    width: 100%;
+    padding: 9px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mp-fullscreen-queue-item:hover,
+.mp-fullscreen-queue-item.active {
+    background: var(--bg-surface-hover);
+}
+
+.mp-fullscreen-queue-item img {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.mp-fullscreen-queue-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mp-fullscreen-queue-info strong,
+.mp-fullscreen-queue-info span {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mp-fullscreen-queue-info strong {
+    font-size: 0.75rem;
+}
+
+.mp-fullscreen-queue-info span {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+}
+
+.mp-fullscreen-empty {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 480px) {
+    .mp-fullscreen {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .mp-fullscreen-main {
+        gap: 20px;
+    }
+
+    .mp-fullscreen-art {
+        width: min(100%, 340px);
+    }
+}
