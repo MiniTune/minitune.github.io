@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniTune</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="mini.css">
+    <link rel="stylesheet" href="file:///storage/emulated/0/Download/Coding/GitHub/NothingButTyler%20Official%20Site/Testing/test/MiniTune/mini.css">
+</head>
+
+<body>
+
+<div class="miniplayer-card" id="miniplayer">
+
+    <!-- LOADING SCREEN -->
+    <div class="mp-loader" id="mp-loader">
+        <img src="logo.png" alt="MiniTune" class="mp-loader-logo">
+        <div class="mp-loader-bar">
+            <div class="mp-loader-fill" id="mp-loader-fill"></div>
+        </div>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="mp-header">
+
+        <div class="mp-title">
+            <span id="mp-app-name">MiniTune</span>
+        </div>
+
+        <div class="mp-header-actions">
+
+            <button
+                class="mp-icon-button"
+                id="settings-button"
+                aria-label="Settings">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+
+            <!-- Intentionally does nothing for now -->
+            <button
+                class="mp-icon-button"
+                id="close-button"
+                aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN SCROLL AREA -->
+    <main class="mp-content" id="mp-content">
+
+
+        <!-- =========================
+             HOME
+        ========================== -->
+
+        <section class="mp-view" id="view-home">
+
+            <div class="mp-welcome">
+
+                <h2>Welcome to MiniTune!</h2>
+
+                <p>
+                    Please select a playlist below:
+                </p>
+
+            </div>
+
+
+            <div
+                class="mp-playlist-grid"
+                id="playlist-container">
+            </div>
+
+
+            <!-- EMBED FOOTER -->
+            <div class="mp-embed-footer">
+
+                <div class="mp-embed-text">
+
+                    <strong>This is an embed.</strong>
+
+                    <span>
+                        This is a MiniTune player that this user made
+                        and added songs and playlists to.
+                        Want to try it out for yourself?
+                    </span>
+
+                </div>
+
+                <a
+                    href="https://minitune.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mp-embed-button">
+
+                    Visit MiniTune
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             PLAYLIST
+        ========================== -->
+
+        <section
+            class="mp-view hidden"
+            id="view-playlist">
+
+            <button
+                class="mp-back-button"
+                id="playlist-back">
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+                Back to playlists
+
+            </button>
+
+
+            <div class="mp-playlist-header">
+
+                <img
+                    id="playlist-artwork"
+                    src=""
+                    alt=""
+                    class="mp-playlist-large-art">
+
+                <div class="mp-playlist-header-info">
+
+                    <h2 id="playlist-title">
+                        Playlist
+                    </h2>
+
+                    <p id="playlist-description"></p>
+
+                    <span id="playlist-count"></span>
+
+                </div>
+
+            </div>
+
+
+            <div class="mp-playlist-actions">
+
+                <button
+                    class="mp-main-play-button"
+                    id="playlist-play">
+
+                    <i class="fa-solid fa-play"></i>
+
+                </button>
+
+                <button
+                    class="mp-shuffle-button"
+                    id="playlist-shuffle"
+                    aria-label="Shuffle playlist">
+
+                    <i class="fa-solid fa-shuffle"></i>
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="mp-track-list"
+                id="playlist-tracks">
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SEARCH
+        ========================== -->
+
+        <section
+            class="mp-view hidden"
+            id="view-search">
+
+            <div class="mp-page-heading">
+
+                <h2>Search</h2>
+
+                <p>
+                    Find songs, albums, aliases, and more.
+                </p>
+
+            </div>
+
+
+            <div class="mp-search-row">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search MiniTune..."
+                    autocomplete="off">
+
+                <button
+                    class="mp-search-button"
+                    id="search-button"
+                    aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="mp-filter-button"
+                id="filter-button">
+
+                <i class="fa-solid fa-filter"></i>
+
+                <span id="filter-label">
+                    All
+                </span>
+
+            </button>
+
+
+            <div
+                class="mp-search-results"
+                id="search-results">
+
+                <div class="mp-empty-search">
+
+                    <i class="fa-solid fa-music"></i>
+
+                    <span>
+                        Search for something to get started.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             YOU
+        ========================== -->
+
+        <section
+            class="mp-view hidden"
+            id="view-you">
+
+            <div class="mp-user-card">
+
+                <div class="mp-user-top">
+
+                    <div class="mp-user-pfp">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>User</h2>
+
+                        <p>
+                            Not logged in.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mp-user-buttons">
+
+                    <a
+                        href="https://minitune.github.io/login"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mp-user-button primary">
+
+                        Log in
+
+                    </a>
+
+                    <a
+                        href="https://minitune.github.io/signup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mp-user-button">
+
+                        Sign up
+
+                    </a>
+
+                </div>
+
+
+                <div class="mp-user-info">
+
+                    <p>
+                        Welcome to MiniTune (aka MiniPlayer).
+                    </p>
+
+                    <span>
+                        Create a mini player like this by creating
+                        an account for free.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SETTINGS
+        ========================== -->
+
+        <section
+            class="mp-view hidden"
+            id="view-settings">
+
+            <div class="mp-page-heading">
+
+                <h2>Settings</h2>
+
+                <p>
+                    Customize your MiniTune player.
+                </p>
+
+            </div>
+
+
+            <div class="mp-setting-group">
+
+                <div class="mp-setting-title">
+                    Player Size
+                </div>
+
+
+                <button
+                    class="mp-size-option"
+                    data-size="small">
+
+                    <span>
+                        <i class="fa-solid fa-compress"></i>
+                        Small
+                    </span>
+
+                    <i class="fa-solid fa-check size-check"></i>
+
+                </button>
+
+
+                <button
+                    class="mp-size-option active"
+                    data-size="default">
+
+                    <span>
+                        <i class="fa-solid fa-expand"></i>
+                        Default
+                    </span>
+
+                    <i class="fa-solid fa-check size-check"></i>
+
+                </button>
+
+
+                <button
+                    class="mp-size-option"
+                    data-size="large">
+
+                    <span>
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                        Large
+                    </span>
+
+                    <i class="fa-solid fa-check size-check"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         NOW PLAYING BAR
+    ========================== -->
+
+    <div
+        class="mp-now-playing"
+        id="now-playing-bar">
+
+        <!-- COLLAPSED -->
+        <div
+            class="mp-now-summary"
+            id="now-summary">
+
+            <img
+                id="mini-artwork"
+                src=""
+                alt=""
+                class="mp-mini-art">
+
+            <div class="mp-mini-info">
+
+                <strong id="mini-title">
+                    Nothing playing
+                </strong>
+
+                <span id="mini-artist">
+                    Select a playlist
+                </span>
+
+            </div>
+
+
+            <button
+                class="mp-mini-play"
+                id="mini-play"
+                aria-label="Play">
+
+                <i class="fa-solid fa-play"></i>
+
+            </button>
+
+
+            <i
+                class="fa-solid fa-chevron-up mp-expand-icon">
+            </i>
+
+        </div>
+
+
+        <!-- EXPANDED -->
+        <div
+            class="mp-now-expanded"
+            id="now-expanded">
+
+            <div class="mp-expanded-info">
+
+                <img
+                    id="expanded-artwork"
+                    src=""
+                    alt=""
+                    class="mp-expanded-art">
+
+                <div>
+
+                    <strong id="expanded-title">
+                        Nothing playing
+                    </strong>
+
+                    <span id="expanded-artist">
+                        Select a playlist
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="mp-progress">
+
+                <div
+                    class="mp-progress-track"
+                    id="progress-track">
+
+                    <div
+                        class="mp-progress-fill"
+                        id="progress-fill">
+                    </div>
+
+                </div>
+
+                <div class="mp-times">
+
+                    <span id="current-time">
+                        0:00
+                    </span>
+
+                    <span id="duration-time">
+                        0:00
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="mp-controls">
+
+                <button
+                    id="previous-button"
+                    aria-label="Previous">
+
+                    <i class="fa-solid fa-backward-step"></i>
+
+                </button>
+
+
+                <button
+                    class="mp-control-play"
+                    id="control-play"
+                    aria-label="Play">
+
+                    <i class="fa-solid fa-play"></i>
+
+                </button>
+
+
+                <button
+                    id="next-button"
+                    aria-label="Next">
+
+                    <i class="fa-solid fa-forward-step"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         BOTTOM NAVIGATION
+    ========================== -->
+
+    <nav class="mp-navigation">
+
+        <button
+            class="mp-nav-item active"
+            data-view="home">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Home</span>
+
+        </button>
+
+
+        <button
+            class="mp-nav-item"
+            data-view="search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <span>Search</span>
+
+        </button>
+
+
+        <button
+            class="mp-nav-item"
+            data-view="you">
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>You</span>
+
+        </button>
+
+    </nav>
+
+</div>
+
+
+<audio id="audio-player"></audio>
+
+<script src="mini.js"></script>
+<script src="file:///storage/emulated/0/Download/Coding/GitHub/NothingButTyler%20Official%20Site/Testing/test/MiniTune/mini.js"></script>      
+
+</body>
+</html>
